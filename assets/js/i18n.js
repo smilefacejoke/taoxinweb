@@ -240,7 +240,7 @@
     "Response Time": "回复时间",
     "24 / 7, every day": "全天 24 小时",
     "Send an Inquiry": "发送询价",
-    "Fill in the form and your mail client will open with the message ready to send to us.": "填写表单后将自动打开您的邮件客户端，内容已为您拟好。",
+    "Fill in the form and hit send — your inquiry comes straight to our inbox.": "填写表单并提交，询盘将直达我们的邮箱。",
     "Your Name *": "您的姓名 *",
     "Company": "公司名称",
     "Email *": "邮箱 *",

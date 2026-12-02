@@ -58,7 +58,7 @@
     });
   }
 
-  /* Inquiry form → mailto fallback */
+  /* Inquiry form → FormSubmit (AJAX, no page reload) */
   var form = document.getElementById("inquiry-form");
   if (form) {
     form.addEventListener("submit", function (ev) {
@@ -67,32 +67,42 @@
         form.reportValidity();
         return;
       }
-      var data = new FormData(form);
-      var lines = [
-        "Name: " + (data.get("name") || ""),
-        "Company: " + (data.get("company") || ""),
-        "Email: " + (data.get("email") || ""),
-        "Phone: " + (data.get("phone") || ""),
-        "Product interest: " + (data.get("product") || ""),
-        "",
-        "Message:",
-        data.get("message") || ""
-      ];
-      var subject = encodeURIComponent("Website inquiry from " + (data.get("name") || "a customer"));
-      var body = encodeURIComponent(lines.join("\n"));
-      /* Opens the visitor's mail client with the inquiry prefilled. */
-      window.location.href = "mailto:sales@taoxintech.win?subject=" + subject + "&body=" + body;
-
       var ok = document.getElementById("form-success");
-      if (ok) {
-        ok.classList.add("show");
-        var zh = false;
-        try { zh = localStorage.getItem("taoxin-lang") === "zh"; } catch (e) {}
-        ok.textContent = zh
-          ? "感谢您的询价！邮件客户端应已打开。若未弹出，请直接发送邮件至 sales@taoxintech.win。"
-          : "Thank you! Your mail client should open with the inquiry. If nothing happens, please email sales@taoxintech.win directly.";
-      }
-      form.reset();
+      var btn = form.querySelector('button[type="submit"]');
+      if (btn) btn.disabled = true;
+
+      fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" }
+      })
+        .then(function (res) {
+          var zh = false;
+          try { zh = localStorage.getItem("taoxin-lang") === "zh"; } catch (e) {}
+          if (!ok) return;
+          ok.classList.add("show");
+          if (res.ok) {
+            ok.style.color = "";
+            ok.textContent = zh
+              ? "感谢您的询价！我们已收到，将尽快回复您。"
+              : "Thank you! Your inquiry has been sent. We'll get back to you shortly.";
+            form.reset();
+          } else {
+            ok.style.color = "#f87171";
+            ok.textContent = zh
+              ? "提交失败，请直接发送邮件至 sales@taoxintech.win。"
+              : "Something went wrong. Please email us at sales@taoxintech.win instead.";
+          }
+        })
+        .catch(function () {
+          if (!ok) return;
+          ok.classList.add("show");
+          ok.style.color = "#f87171";
+          ok.textContent = "提交失败，请直接发送邮件至 sales@taoxintech.win。 / Please email us at sales@taoxintech.win.";
+        })
+        .finally(function () {
+          if (btn) btn.disabled = false;
+        });
     });
   }
 })();
