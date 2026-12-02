@@ -71,17 +71,32 @@
       var btn = form.querySelector('button[type="submit"]');
       if (btn) btn.disabled = true;
 
-      fetch(form.action, {
+      var endpoint = (form.action || "").replace("formsubmit.co/", "formsubmit.co/ajax/");
+      var ctrl = new AbortController();
+      var timer = setTimeout(function () { ctrl.abort(); }, 20000);
+
+      fetch(endpoint, {
         method: "POST",
         body: new FormData(form),
-        headers: { Accept: "application/json" }
+        headers: { Accept: "application/json" },
+        signal: ctrl.signal
       })
         .then(function (res) {
+          return res.json().then(
+            function (data) {
+              return res.ok && data && (data.success === "true" || data.success === true);
+            },
+            function () {
+              return res.ok && res.headers.get("content-type") === null;
+            }
+          );
+        })
+        .then(function (success) {
           var zh = false;
           try { zh = localStorage.getItem("taoxin-lang") === "zh"; } catch (e) {}
           if (!ok) return;
           ok.classList.add("show");
-          if (res.ok) {
+          if (success) {
             ok.style.color = "";
             ok.textContent = zh
               ? "感谢您的询价！我们已收到，将尽快回复您。"
@@ -101,6 +116,7 @@
           ok.textContent = "提交失败，请直接发送邮件至 sales@taoxintech.win。 / Please email us at sales@taoxintech.win.";
         })
         .finally(function () {
+          clearTimeout(timer);
           if (btn) btn.disabled = false;
         });
     });
