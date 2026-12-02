@@ -86,8 +86,11 @@
       var ok = document.getElementById("form-success");
       if (ok) {
         ok.classList.add("show");
-        ok.textContent =
-          "Thank you! Your mail client should open with the inquiry. If nothing happens, please email 543503930@qq.com directly.";
+        var zh = false;
+        try { zh = localStorage.getItem("taoxin-lang") === "zh"; } catch (e) {}
+        ok.textContent = zh
+          ? "感谢您的询价！邮件客户端应已打开。若未弹出，请直接发送邮件至 543503930@qq.com。"
+          : "Thank you! Your mail client should open with the inquiry. If nothing happens, please email 543503930@qq.com directly.";
       }
       form.reset();
     });

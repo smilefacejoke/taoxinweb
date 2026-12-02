@@ -188,6 +188,24 @@ h3 { font-size: 1.22rem; }
 
 .nav-cta { display: flex; align-items: center; gap: 12px; }
 
+.lang-switch {
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-soft);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  white-space: nowrap;
+}
+.lang-switch:hover {
+  color: #fff;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
 .nav-toggle {
   display: none;
   width: 42px;
