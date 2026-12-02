@@ -81,7 +81,7 @@
       var subject = encodeURIComponent("Website inquiry from " + (data.get("name") || "a customer"));
       var body = encodeURIComponent(lines.join("\n"));
       /* Opens the visitor's mail client with the inquiry prefilled. */
-      window.location.href = "mailto:543503930@qq.com,handsomezwt@gmail.com?subject=" + subject + "&body=" + body;
+      window.location.href = "mailto:sales@taoxintech.win?subject=" + subject + "&body=" + body;
 
       var ok = document.getElementById("form-success");
       if (ok) {
@@ -89,8 +89,8 @@
         var zh = false;
         try { zh = localStorage.getItem("taoxin-lang") === "zh"; } catch (e) {}
         ok.textContent = zh
-          ? "感谢您的询价！邮件客户端应已打开。若未弹出，请直接发送邮件至 543503930@qq.com。"
-          : "Thank you! Your mail client should open with the inquiry. If nothing happens, please email 543503930@qq.com directly.";
+          ? "感谢您的询价！邮件客户端应已打开。若未弹出，请直接发送邮件至 sales@taoxintech.win。"
+          : "Thank you! Your mail client should open with the inquiry. If nothing happens, please email sales@taoxintech.win directly.";
       }
       form.reset();
     });
