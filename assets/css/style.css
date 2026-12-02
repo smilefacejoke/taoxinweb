@@ -162,6 +162,7 @@ h3 { font-size: 1.22rem; }
   letter-spacing: 0.01em;
   white-space: nowrap;
 }
+.brand-text strong a:hover { color: var(--accent); }
 .brand-text span {
   font-size: 0.72rem;
   color: var(--muted);
@@ -169,6 +170,15 @@ h3 { font-size: 1.22rem; }
   text-transform: uppercase;
   white-space: nowrap;
 }
+.brand-link {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  white-space: nowrap;
+}
+.brand-link:hover { color: var(--accent); }
 
 .main-nav { display: flex; align-items: center; gap: 6px; }
 .main-nav a {
