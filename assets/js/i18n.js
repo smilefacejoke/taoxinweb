@@ -75,6 +75,18 @@
     "100% on-time dispatch rate with an average dispatch time of 6.4 days.": "100% 准时发货，平均发货周期仅 6.4 天。",
     "Partnership Mindset": "长期共赢",
     "40% of buyers come back — we grow with our customers, order after order.": "40% 的客户选择复购——我们与客户共同成长。",
+    "OEM & Custom Solutions": "OEM 与定制方案",
+    "Built with Factories, Tailored to You": "工厂深度合作，为您定制",
+    "Deep, long-term partnerships with manufacturing factories — we deliver customized components and OEM production beyond the standard catalogue.": "与制造工厂建立长期深度合作——提供超越标准目录的定制元器件与 OEM 生产。",
+    "Factory Partnerships": "工厂深度合作",
+    "Deep, long-term cooperation with vetted factories across the Pearl River Delta gives us priority capacity and consistent quality.": "与珠三角优质工厂长期深度合作，产能优先安排，品质稳定可控。",
+    "Custom Manufacturing": "定制化生产",
+    "Non-standard specs, special parameters, modified designs — tell us your requirements and we make it happen.": "非标规格、特殊参数、改良设计——告诉我们您的需求，我们负责实现。",
+    "OEM & ODM / Private Label": "OEM / ODM 贴牌生产",
+    "Your brand, your packaging. We handle tooling, production and quality control from sample to shipment.": "您的品牌、您的包装。从打样到出货，模具、生产、品控全程负责。",
+    "Discuss Your Custom Project": "洽谈您的定制项目",
+    "OEM & Custom Production": "OEM 与定制生产",
+    "Deep factory cooperation for customized components, OEM/ODM and private-label production.": "依托工厂深度合作，提供定制元器件、OEM/ODM 及贴牌生产。",
 
     /* stats */
     "Year established": "成立年份",
@@ -169,7 +181,7 @@
     "SEW BMV5.0 Brake Rectifier Module": "SEW BMV5.0 制动整流模块",
     "Germany original brake rectifier / communication module for inverter & converter use.": "德国原装制动整流 / 通信模块，适用于变频器与整流器。",
     "Looking for a specific part?": "在找特定型号？",
-    "Send us the brand and part number — we also source frequency converters, power tools and hardware fittings beyond the items shown here.": "把品牌和型号发给我们——除页面展示产品外，我们还供应变频器、电动工具和五金配件。",
+    "Send us the brand and part number — we also source frequency converters, power tools and hardware fittings beyond the items shown here, and produce customized parts to your specifications through our partner factories.": "把品牌和型号发给我们——除页面展示产品外，我们还供应变频器、电动工具和五金配件，并可通过合作工厂按您的规格定制生产。",
     "Send Your Part List": "发送元件清单",
 
     /* about page */
@@ -189,7 +201,7 @@
     "Dispute rate": "纠纷率",
     "What We Do": "我们的业务",
     "Our Business": "主营范围",
-    "We supply a broad catalogue of automation and electrical components to integrators, distributors and factories — with flexible MOQ and dependable logistics.": "我们为集成商、经销商和工厂提供品类丰富的自动化和电气元器件——灵活起订量，物流可靠。",
+    "We supply a broad catalogue of automation and electrical components to integrators, distributors and factories — with flexible MOQ and dependable logistics. Backed by deep factory partnerships, we also deliver customized and OEM production.": "我们为集成商、经销商和工厂提供品类丰富的自动化和电气元器件——灵活起订量，物流可靠。依托与工厂的深度合作，我们同时提供定制与 OEM 生产服务。",
     "Component Supply": "元器件供应",
     "PLC modules, inverters, sensors, contactors, breakers, motors, power tools and hardware fittings.": "PLC 模块、变频器、传感器、接触器、断路器、电机、电动工具和五金配件。",
     "Hard-to-Find Sourcing": "冷门型号寻源",
