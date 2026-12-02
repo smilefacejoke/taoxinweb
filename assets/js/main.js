@@ -81,13 +81,13 @@
       var subject = encodeURIComponent("Website inquiry from " + (data.get("name") || "a customer"));
       var body = encodeURIComponent(lines.join("\n"));
       /* Opens the visitor's mail client with the inquiry prefilled. */
-      window.location.href = "mailto:sales@taoxintech.com?subject=" + subject + "&body=" + body;
+      window.location.href = "mailto:543503930@qq.com,handsomezwt@gmail.com?subject=" + subject + "&body=" + body;
 
       var ok = document.getElementById("form-success");
       if (ok) {
         ok.classList.add("show");
         ok.textContent =
-          "Thank you! Your mail client should open with the inquiry. If nothing happens, please email sales@taoxintech.com directly.";
+          "Thank you! Your mail client should open with the inquiry. If nothing happens, please email 543503930@qq.com directly.";
       }
       form.reset();
     });
