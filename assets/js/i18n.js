@@ -317,6 +317,11 @@
       }
     });
 
+    var st = document.getElementById("form-success");
+    if (st && st.dataset && st.dataset.zh) {
+      st.textContent = zh ? st.dataset.zh : st.dataset.en;
+    }
+
     var btn = document.getElementById("lang-switch");
     if (btn) {
       btn.textContent = zh ? "EN" : "中文";

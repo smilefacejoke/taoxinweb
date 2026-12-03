@@ -71,11 +71,10 @@
       var btn = form.querySelector('button[type="submit"]');
       if (btn) btn.disabled = true;
 
-      var endpoint = (form.action || "").replace("formsubmit.co/", "formsubmit.co/ajax/");
       var ctrl = new AbortController();
       var timer = setTimeout(function () { ctrl.abort(); }, 20000);
 
-      fetch(endpoint, {
+      fetch(form.action, {
         method: "POST",
         body: new FormData(form),
         headers: { Accept: "application/json" },
@@ -84,36 +83,33 @@
         .then(function (res) {
           return res.json().then(
             function (data) {
-              return res.ok && data && (data.success === "true" || data.success === true);
+              return res.ok && !!(data && data.ok);
             },
             function () {
-              return res.ok && res.headers.get("content-type") === null;
+              return false;
             }
           );
         })
         .then(function (success) {
-          var zh = false;
-          try { zh = localStorage.getItem("taoxin-lang") === "zh"; } catch (e) {}
           if (!ok) return;
           ok.classList.add("show");
-          if (success) {
-            ok.style.color = "";
-            ok.textContent = zh
-              ? "感谢您的询价！我们已收到，将尽快回复您。"
-              : "Thank you! Your inquiry has been sent. We'll get back to you shortly.";
-            form.reset();
-          } else {
-            ok.style.color = "#f87171";
-            ok.textContent = zh
-              ? "提交失败，请直接发送邮件至 sales@taoxintech.win。"
-              : "Something went wrong. Please email us at sales@taoxintech.win instead.";
-          }
+          ok.dataset.zh = success
+            ? "感谢您的询价！我们已收到，将尽快回复您。"
+            : "提交失败，请直接发送邮件至 sales@taoxintech.win。";
+          ok.dataset.en = success
+            ? "Thank you! Your inquiry has been sent. We'll get back to you shortly."
+            : "Something went wrong. Please email us at sales@taoxintech.win instead.";
+          ok.style.color = success ? "" : "#f87171";
+          ok.textContent = document.documentElement.lang.indexOf("zh") === 0 ? ok.dataset.zh : ok.dataset.en;
+          if (success) form.reset();
         })
         .catch(function () {
           if (!ok) return;
           ok.classList.add("show");
+          ok.dataset.zh = "提交失败，请直接发送邮件至 sales@taoxintech.win。";
+          ok.dataset.en = "Something went wrong. Please email us at sales@taoxintech.win instead.";
           ok.style.color = "#f87171";
-          ok.textContent = "提交失败，请直接发送邮件至 sales@taoxintech.win。 / Please email us at sales@taoxintech.win.";
+          ok.textContent = document.documentElement.lang.indexOf("zh") === 0 ? ok.dataset.zh : ok.dataset.en;
         })
         .finally(function () {
           clearTimeout(timer);
