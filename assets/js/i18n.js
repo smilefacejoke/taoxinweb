@@ -60,7 +60,7 @@
     "A selection of high-demand items currently in stock and ready to ship.": "精选高需求现货产品，随时发货。",
     "PLC & Control": "PLC 与控制",
     "Sensors": "传感器",
-    "Inquire now →": "立即询价 →",
+    "View on Alibaba →": "去阿里查看 →",
     "View All Products": "查看全部产品",
 
     /* why choose us */
